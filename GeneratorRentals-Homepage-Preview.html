@@ -393,21 +393,26 @@ address { font-style: normal; }
 .review-card__by { margin: auto 0 0; font-size: .85rem; }
 .review-card__by strong { color: var(--navy); }
 
-/* 5j. Coverage ----------------------------------------------------------- */
-.coverage { display: grid; gap: 2rem; align-items: center; }
+/* 5j. Coverage: intro + region cards with place chips + project sites -------- */
+.coverage__head { display: grid; gap: 1.25rem; margin-bottom: 2rem; }
+.coverage__head p:last-child { margin-bottom: 0; }
 .coverage__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
-.area-list { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-.area-list li {
-  display: flex; align-items: center; gap: .6rem;
-  padding: .8rem .9rem; border: 1px solid var(--line); border-radius: var(--radius);
-  color: var(--navy); font-weight: 600; font-size: .9rem; background: var(--white);
-}
-.area-list li::before {
-  content: ""; flex: none; width: 14px; height: 18px;
-  background: var(--orange);
+.region-grid { display: grid; gap: 1rem; }
+.region { padding: 1.1rem 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--soft); }
+.region--projects { margin-top: 1rem; }
+.region__title { display: flex; align-items: center; gap: .5rem; margin: 0 0 .8rem; font-size: 1rem; }
+.region__title::before {
+  content: ""; flex: none; width: 14px; height: 18px; background: var(--orange);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 0a11 11 0 0 0-11 11c0 8 11 19 11 19s11-11 11-19A11 11 0 0 0 12 0zm0 15a4 4 0 1 1 0-8 4 4 0 0 1 0 8z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 0a11 11 0 0 0-11 11c0 8 11 19 11 19s11-11 11-19A11 11 0 0 0 12 0zm0 15a4 4 0 1 1 0-8 4 4 0 0 1 0 8z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+.place-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+.place-list li {
+  padding: .3rem .65rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--white); color: var(--navy); font-size: .84rem; font-weight: 600; line-height: 1.4;
+}
+.coverage__note { margin: 1.25rem 0 0; font-size: .92rem; }
+.coverage__note a { color: var(--orange-text); font-weight: 700; }
 
 /* 5k. FAQ ---------------------------------------------------------------- */
 .faq { display: grid; gap: 2rem; align-items: start; }
@@ -487,7 +492,7 @@ address { font-style: normal; }
   .gallery__item:last-child { grid-column: auto; }
   .gallery__item:last-child img { aspect-ratio: 1 / 1; }
   .review-grid { grid-template-columns: repeat(3, 1fr); }
-  .area-list { grid-template-columns: repeat(3, 1fr); }
+  .region-grid { grid-template-columns: 1fr 1fr; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .header-phone__text { display: block; }
 }
@@ -540,7 +545,8 @@ address { font-style: normal; }
   .gallery__item--wide { grid-row: auto; }
   .gallery__item:last-child { grid-column: span 2; }
   .gallery__item:last-child img { position: absolute; inset: 0; aspect-ratio: auto; }
-  .coverage { grid-template-columns: 1fr 1.1fr; gap: 4rem; }
+  .coverage__head { grid-template-columns: 1.4fr 1fr; align-items: end; gap: 3rem; }
+  .coverage__actions { justify-content: flex-end; }
   .faq { grid-template-columns: .8fr 1.2fr; gap: 4rem; }
   .faq__intro { position: sticky; top: calc(var(--header-h) + 2rem); }
   .cta-band__inner { grid-template-columns: 1fr auto; gap: 2rem; }
@@ -699,7 +705,7 @@ address { font-style: normal; }
             </div>
             <div class="field">
               <label for="q-area">Site area <span class="req" aria-hidden="true">*</span></label>
-              <select id="q-area" name="area" data-options="serviceAreas" data-other-option="Other Dubai location" required aria-describedby="q-area-error">
+              <select id="q-area" name="area" data-options="serviceAreaGroups" data-other-option="Other Dubai location" required aria-describedby="q-area-error">
                 <option value="">Select area</option>
               </select>
               <p class="field__error" id="q-area-error"></p>
@@ -1026,31 +1032,110 @@ address { font-style: normal; }
     </section>
 
     <!-- ===================== COMPONENT: Coverage ===================== -->
-    <!-- Areas: PRD F-06. Pending areas are not shown until confirmed (PRD O-13). -->
+    <!-- Areas and project sites: client list of 2026-12-06 (PRD F-06). Keep in step with
+         serviceAreaGroups in content/site-data.js (that list feeds the booking form). -->
     <section class="section" id="coverage" aria-labelledby="coverage-title">
-      <div class="container coverage">
-        <div class="coverage__copy">
-          <p class="eyebrow">Service Area</p>
-          <h2 id="coverage-title">We Serve Across Dubai</h2>
-          <p>From our base on Saih Al Salam Street in Marmoom / Al Lisaili, we rent generators across Dubai and its suburban areas. These are service areas, not branch offices. Delivery is available on request and depends on the distance from our base.</p>
+      <div class="container">
+        <div class="coverage__head">
+          <div>
+            <p class="eyebrow">Service Area</p>
+            <h2 id="coverage-title">Generator Rental Across Dubai</h2>
+            <p>From our base on Saih Al Salam Street in Marmoom / Al Lisaili, we supply rental generators to areas and project sites across Dubai and its suburbs, from Margham and Wadi Al Safa to Jebel Ali, Downtown and Deira. These are service areas, not branch offices. Delivery is available on request and depends on the distance from our base.</p>
+          </div>
           <div class="coverage__actions">
             <a class="btn btn--orange" href="https://wa.me/971554555786" data-contact="whatsapp" data-wa-message="Hello, I'd like to check generator availability for my site in Dubai. Location: " data-track="whatsapp_click" data-track-location="coverage" target="_blank" rel="noopener">Check Your Area</a>
             <a class="link-arrow" href="#coverage">All areas we serve</a>
           </div>
         </div>
-        <ul class="area-list" aria-label="Dubai service areas">
-          <li>Al Quoz</li>
-          <li>Jebel Ali</li>
-          <li>Dubai Investment Park (DIP)</li>
-          <li>Dubai South</li>
-          <li>Al Barsha</li>
-          <li>JVC</li>
-          <li>Sheikh Zayed Road</li>
-          <li>DAMAC Hills 2</li>
-          <li>Deira</li>
-          <li>Bur Dubai</li>
-          <li>Marmoom / Al Lisaili</li>
-        </ul>
+        <div class="region-grid">
+          <div class="region">
+            <h3 class="region__title">Near our base: Al Lisaili &amp; Margham</h3>
+            <ul class="place-list" aria-label="Near our base: Al Lisaili &amp; Margham">
+              <li>Marmoom / Al Lisaili</li>
+              <li>Margham</li>
+              <li>Al Faqaa</li>
+              <li>Ud Al Bayda</li>
+              <li>Madinat Hind 1</li>
+              <li>Madinat Hind 2</li>
+              <li>Madinat Hind 3</li>
+              <li>Madinat Hind 4</li>
+            </ul>
+          </div>
+          <div class="region">
+            <h3 class="region__title">Dubailand &amp; Wadi Al Safa</h3>
+            <ul class="place-list" aria-label="Dubailand &amp; Wadi Al Safa">
+              <li>Wadi Al Safa</li>
+              <li>Wadi Al Safa 2</li>
+              <li>Wadi Al Safa 3</li>
+              <li>Wadi Al Safa 4</li>
+              <li>Wadi Al Safa 5</li>
+              <li>Wadi Al Safa 6</li>
+              <li>Wadi Al Safa 7</li>
+              <li>The Heights</li>
+              <li>Liwan</li>
+              <li>The Villa</li>
+              <li>DAMAC Hills 2</li>
+              <li>Academic City</li>
+              <li>Dubai Silicon Oasis</li>
+            </ul>
+          </div>
+          <div class="region">
+            <h3 class="region__title">Jebel Ali &amp; Dubai South</h3>
+            <ul class="place-list" aria-label="Jebel Ali &amp; Dubai South">
+              <li>Jebel Ali</li>
+              <li>Jebel Ali Village</li>
+              <li>Jebel Ali Hills</li>
+              <li>Palm Jebel Ali</li>
+              <li>Dubai Investment Park (DIP)</li>
+              <li>Dubai South</li>
+              <li>Al Maktoum International Airport</li>
+            </ul>
+          </div>
+          <div class="region">
+            <h3 class="region__title">City, Creek &amp; coast</h3>
+            <ul class="place-list" aria-label="City, Creek &amp; coast">
+              <li>JVC</li>
+              <li>Al Barsha</li>
+              <li>Al Quoz</li>
+              <li>Sheikh Zayed Road</li>
+              <li>Downtown Dubai</li>
+              <li>Business Bay</li>
+              <li>Bur Dubai</li>
+              <li>Deira</li>
+              <li>Al Muraqqabat</li>
+              <li>Dubai Islands</li>
+            </ul>
+          </div>
+        </div>
+        <div class="region region--projects">
+          <h3 class="region__title">Project sites we cover</h3>
+          <ul class="place-list" aria-label="Project sites we cover">
+              <li>Burj Binghatti Jacob &amp; Co Residences</li>
+              <li>Mercedes-Benz Places</li>
+              <li>Marriott Residences</li>
+              <li>Greenz by Danube</li>
+              <li>Salva at The Heights</li>
+              <li>Terra Woods</li>
+              <li>Cress Well</li>
+              <li>Orchid Residence</li>
+              <li>Dubai Creek Tower</li>
+              <li>Dubai Square</li>
+              <li>Creek Haven</li>
+              <li>Creek Bay</li>
+              <li>Ciel Tower</li>
+              <li>Burj Azizi</li>
+              <li>Azizi Aura Phase 2</li>
+              <li>Azizi Gabriel</li>
+              <li>Azizi Noura</li>
+              <li>Wasl – The Island</li>
+              <li>Ghaf Woods</li>
+              <li>Palm Jebel Ali Villas</li>
+              <li>Metropoint Jebel Ali</li>
+              <li>Valores Residences</li>
+              <li>Lunaya</li>
+            </ul>
+        </div>
+        <p class="coverage__note">Site not listed? We cover all of Dubai and its suburbs. <a href="#book">Tell us your location</a> and we will confirm availability.</p>
       </div>
     </section>
 
@@ -1248,23 +1333,86 @@ window.SITE_CONFIG = {
 
   // Dubai service areas listed in the project brief (CLAUDE.md).
   // These are delivery/service areas, NOT branches or extra addresses.
-  serviceAreas: [
-    'Al Quoz',
-    'Jebel Ali',
-    'Dubai Investment Park (DIP)',
-    'Dubai South',
-    'Al Barsha',
-    'JVC',
-    'Sheikh Zayed Road',
-    'DAMAC Hills 2',
-    'Deira',
-    'Bur Dubai',
-    'Marmoom / Al Lisaili'
+  // Dubai and its suburban areas only. Client list of 2026-12-06, grouped by region.
+  // The booking form shows these as grouped options. Keep in step with the
+  // Coverage section in index.html.
+  serviceAreaGroups: [
+    { label: 'Near our base: Al Lisaili & Margham', areas: [
+      'Marmoom / Al Lisaili',
+      'Margham',
+      'Al Faqaa',
+      'Ud Al Bayda',
+      'Madinat Hind 1',
+      'Madinat Hind 2',
+      'Madinat Hind 3',
+      'Madinat Hind 4'
+    ] },
+    { label: 'Dubailand & Wadi Al Safa', areas: [
+      'Wadi Al Safa',
+      'Wadi Al Safa 2',
+      'Wadi Al Safa 3',
+      'Wadi Al Safa 4',
+      'Wadi Al Safa 5',
+      'Wadi Al Safa 6',
+      'Wadi Al Safa 7',
+      'The Heights',
+      'Liwan',
+      'The Villa',
+      'DAMAC Hills 2',
+      'Academic City',
+      'Dubai Silicon Oasis'
+    ] },
+    { label: 'Jebel Ali & Dubai South', areas: [
+      'Jebel Ali',
+      'Jebel Ali Village',
+      'Jebel Ali Hills',
+      'Palm Jebel Ali',
+      'Dubai Investment Park (DIP)',
+      'Dubai South',
+      'Al Maktoum International Airport'
+    ] },
+    { label: 'City, Creek & coast', areas: [
+      'JVC',
+      'Al Barsha',
+      'Al Quoz',
+      'Sheikh Zayed Road',
+      'Downtown Dubai',
+      'Business Bay',
+      'Bur Dubai',
+      'Deira',
+      'Al Muraqqabat',
+      'Dubai Islands'
+    ] },
+    { label: 'Project sites', areas: [
+      'Burj Binghatti Jacob & Co Residences',
+      'Mercedes-Benz Places',
+      'Marriott Residences',
+      'Greenz by Danube',
+      'Salva at The Heights',
+      'Terra Woods',
+      'Cress Well',
+      'Orchid Residence',
+      'Dubai Creek Tower',
+      'Dubai Square',
+      'Creek Haven',
+      'Creek Bay',
+      'Ciel Tower',
+      'Burj Azizi',
+      'Azizi Aura Phase 2',
+      'Azizi Gabriel',
+      'Azizi Noura',
+      'Wasl – The Island',
+      'Ghaf Woods',
+      'Palm Jebel Ali Villas',
+      'Metropoint Jebel Ali',
+      'Valores Residences',
+      'Lunaya'
+    ] }
   ],
 
-  // Dubai and its suburban areas only (client confirmed 2026-12-05).
-  // Suggested in the design brief but NOT yet confirmed as served. Not shown on the site.
-  pendingServiceAreas: ['Ras Al Khor', 'Business Bay', 'Dubai Marina']
+  // Suggested earlier but NOT confirmed as served. Not shown on the site.
+  // Nazwa (1–3) is on the client list but appears to be in Sharjah: confirm first (Dubai only).
+  pendingServiceAreas: ['Ras Al Khor', 'Dubai Marina', 'Nazwa', 'Nazwa 2', 'Nazwa 3']
 };
 
 </script>
@@ -1406,16 +1554,24 @@ window.SITE_CONFIG = {
   if (!form) return;
 
   /* 4. Dropdown options from config -------------------------------------- */
-  // Selects with data-options="durations|serviceAreas|applications"
+  // Selects with data-options="durations|serviceAreaGroups|applications".
+  // A list item can be text (one option) or { label, areas } (an <optgroup>).
+  function addOption(parent, text) {
+    var option = document.createElement('option');
+    option.value = text;
+    option.textContent = text;
+    parent.appendChild(option);
+  }
   form.querySelectorAll('select[data-options]').forEach(function (select) {
     var list = (config[select.getAttribute('data-options')] || []).slice();
     var other = select.getAttribute('data-other-option');
     if (other) list.push(other);
     list.forEach(function (item) {
-      var option = document.createElement('option');
-      option.value = item;
-      option.textContent = item;
-      select.appendChild(option);
+      if (typeof item === 'string') return addOption(select, item);
+      var group = document.createElement('optgroup');
+      group.label = item.label;
+      item.areas.forEach(function (area) { addOption(group, area); });
+      select.appendChild(group);
     });
   });
 
