@@ -195,7 +195,7 @@ address { font-style: normal; }
 .brand__text { display: grid; line-height: 1.15; min-width: 0; }
 .brand__name { color: var(--navy); font-weight: 800; font-size: 1.12rem; letter-spacing: -.02em; }
 .brand__tld { color: var(--orange-text); }
-.brand__slogan { color: var(--slate); font-size: .72rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.brand__slogan { color: var(--slate); font-size: .75rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
 .header-actions { display: flex; align-items: center; gap: .6rem; }
 .header-phone { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--navy); }
 .header-phone__icon {
@@ -203,7 +203,7 @@ address { font-style: normal; }
   background: var(--orange-soft); color: var(--orange-text);
 }
 .header-phone__text { display: none; font-weight: 800; line-height: 1.15; }
-.header-phone__text small { display: block; color: var(--slate); font-size: .72rem; font-weight: 600; }
+.header-phone__text small { display: block; color: var(--slate); font-size: .75rem; font-weight: 600; }
 .header-quote { display: none; }
 .menu-toggle {
   display: inline-grid; place-items: center; width: 44px; height: 44px;
@@ -264,7 +264,7 @@ address { font-style: normal; }
 .field input, .field select {
   width: 100%; min-height: 46px; padding: .55rem .7rem;
   border: 1px solid #B9C6D1; border-radius: 8px;
-  background: var(--white); color: var(--navy); font: 400 .95rem/1.3 var(--font);
+  background: var(--white); color: var(--navy); font: 400 1rem/1.3 var(--font); /* 16px: no iOS zoom on focus */
 }
 .field input:focus, .field select:focus {
   outline: 3px solid rgba(242, 140, 40, .4); outline-offset: 0; border-color: var(--orange-text);
@@ -379,7 +379,7 @@ address { font-style: normal; }
   display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem;
   margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--line);
 }
-.brand-row li { color: #6B7C8C; font-weight: 800; font-size: 1.15rem; letter-spacing: .04em; text-transform: uppercase; }
+.brand-row li { color: var(--slate); font-weight: 800; font-size: 1.15rem; letter-spacing: .04em; text-transform: uppercase; }
 
 /* 5i. Reviews ------------------------------------------------------------ */
 .review-grid { display: grid; gap: 1.25rem; }
@@ -472,7 +472,7 @@ address { font-style: normal; }
 
 /* 6. Responsive ---------------------------------------------------------- */
 @media (max-width: 380px) {
-  .brand__slogan { font-size: .64rem; }
+  .brand__slogan { font-size: .75rem; }
   .brand__name { font-size: 1rem; }
   .form-grid { grid-template-columns: 1fr; }
 }
@@ -604,7 +604,7 @@ address { font-style: normal; }
   <!-- ===================== COMPONENT: Header ===================== -->
   <header class="site-header">
     <div class="container header-bar">
-      <a class="brand" href="#" aria-label="GeneratorRentals.ae home">
+      <a class="brand" href="#">
         <img class="brand__mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdlbmVyYXRvclJlbnRhbHMuYWUiPgogIDwhLS0gR2VuZXJhdG9yUmVudGFscy5hZSBsb2dvIG1hcms6IG5hdnkgdGlsZSwgd2hpdGUgZ2VuZXJhdG9yIG91dGxpbmUsIG9yYW5nZSBwb3dlciBib2x0IC0tPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTAyQTQzIi8+CiAgPCEtLSBleGhhdXN0IC0tPgogIDxyZWN0IHg9IjQxIiB5PSIxMyIgd2lkdGg9IjUiIGhlaWdodD0iNyIgcng9IjEuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gZ2VuZXJhdG9yIGJvZHkgLS0+CiAgPHJlY3QgeD0iMTEuNSIgeT0iMTkuNSIgd2lkdGg9IjQxIiBoZWlnaHQ9IjI2IiByeD0iMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMyIvPgogIDwhLS0gdmVudHMgLS0+CiAgPHBhdGggZD0iTTE3IDI3aDhNMTcgMzJoOE0xNyAzN2g4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIGZlZXQgLS0+CiAgPHJlY3QgeD0iMTUiIHk9IjQ1LjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjUiIHJ4PSIxIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHJlY3QgeD0iNDIiIHk9IjQ1LjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjUiIHJ4PSIxIiBmaWxsPSIjRkZGRkZGIi8+CiAgPCEtLSBwb3dlciBib2x0IC0tPgogIDxwYXRoIGQ9Ik0zOS41IDIyLjUgMzAuNSAzNC41aDYuMmwtMy4yIDkuNSAxMC0xMy4yaC02LjNsMy4zLTguM3oiIGZpbGw9IiNGMjhDMjgiLz4KPC9zdmc+Cg==" width="44" height="44" alt="">
         <span class="brand__text">
           <span class="brand__name">GeneratorRentals<span class="brand__tld">.ae</span></span>
