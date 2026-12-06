@@ -412,6 +412,8 @@ address { font-style: normal; }
   background: var(--white); color: var(--navy); font-size: .84rem; font-weight: 600; line-height: 1.4;
 }
 .coverage__note { margin: 1.25rem 0 0; font-size: .92rem; }
+.coverage__more { width: 100%; margin-top: 1rem; }
+.coverage__more[hidden] { display: none; }
 .coverage__note a { color: var(--orange-text); font-weight: 700; }
 
 /* 5k. FAQ ---------------------------------------------------------------- */
@@ -478,6 +480,21 @@ address { font-style: normal; }
 }
 @media (max-width: 639px) {
   .hero__actions .btn, .cta-band__actions .btn, .service__actions .btn { flex: 1 1 100%; }
+  /* Long area list starts collapsed on phones (toggle in scripts/site.js) */
+  .coverage__places.is-collapsed { position: relative; max-height: 540px; overflow: hidden; }
+  .coverage__places.is-collapsed::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 120px;
+    background: linear-gradient(rgba(255, 255, 255, 0), var(--white));
+  }
+}
+@media (min-width: 640px) {
+  .coverage__more { display: none; }
+}
+/* Phones and tablets: the fixed bottom bar already offers Call / WhatsApp / Book Now,
+   so the hero drops its checklist and buttons and the booking form moves up. */
+@media (max-width: 1023px) {
+  .hero .checklist, .hero__actions { display: none; }
+  .hero__lead { margin-bottom: 0; }
 }
 
 @media (min-width: 640px) {
@@ -1047,6 +1064,8 @@ address { font-style: normal; }
             <a class="link-arrow" href="#coverage">All areas we serve</a>
           </div>
         </div>
+        <!-- On phones this block starts collapsed; scripts/site.js adds the "Show all" toggle -->
+        <div class="coverage__places" id="coverage-places">
         <div class="region-grid">
           <div class="region">
             <h3 class="region__title">Near our base: Al Lisaili &amp; Margham</h3>
@@ -1135,6 +1154,8 @@ address { font-style: normal; }
               <li>Lunaya</li>
             </ul>
         </div>
+        </div>
+        <button type="button" class="btn btn--outline coverage__more" aria-expanded="false" aria-controls="coverage-places" hidden>Show all areas &amp; project sites</button>
         <p class="coverage__note">Site not listed? We cover all of Dubai and its suburbs. <a href="#book">Tell us your location</a> and we will confirm availability.</p>
       </div>
     </section>
@@ -1551,6 +1572,21 @@ window.SITE_CONFIG = {
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  /* Coverage: collapse the long area list on phones, with a "Show all" button */
+  var places = document.getElementById('coverage-places');
+  var moreBtn = document.querySelector('.coverage__more');
+  if (places && moreBtn) {
+    places.classList.add('is-collapsed');
+    moreBtn.hidden = false;
+    moreBtn.addEventListener('click', function () {
+      var open = moreBtn.getAttribute('aria-expanded') !== 'true';
+      moreBtn.setAttribute('aria-expanded', String(open));
+      places.classList.toggle('is-collapsed', !open);
+      moreBtn.textContent = open ? 'Show fewer' : 'Show all areas & project sites';
+      if (!open) places.scrollIntoView({ block: 'start' });
+    });
+  }
+
   if (!form) return;
 
   /* 4. Dropdown options from config -------------------------------------- */
@@ -1732,12 +1768,17 @@ window.SITE_CONFIG = {
 
     var values = formValues();
 
-    // No form service connected yet: be honest, nothing was sent.
+    // No form service connected yet: hand the request over to WhatsApp.
+    // Honest wording: the request only reaches us when the visitor presses Send there.
     if (!config.form.endpoint) {
+      var waLink = whatsappUrl(enquiryMessage(values));
+      window.open(waLink, '_blank', 'noopener');
       showStatus('info',
-        '<p><strong>Your request has not been sent.</strong> Online booking is not connected yet.</p>' +
-        contactFallback);
-      console.warn('Booking form: SITE_CONFIG.form.endpoint is empty. See README for setup.');
+        '<p><strong>Almost done: press Send in WhatsApp.</strong> Your details are ready in a WhatsApp message to us. ' +
+        'Your request reaches us when you send it.</p>' +
+        '<p>WhatsApp did not open? <a href="' + waLink + '" target="_blank" rel="noopener">Open WhatsApp</a> or ' +
+        '<a href="tel:' + business.phoneE164 + '">call ' + business.phoneDisplay + '</a>.</p>');
+      track('whatsapp_click', { location: 'booking_form_submit' });
       return;
     }
 
